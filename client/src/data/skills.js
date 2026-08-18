@@ -1,0 +1,66 @@
+export const skillGroups = [
+  {
+    id: "frontend",
+    label: "Frontend",
+    description: "Interfaces that feel fast and considered.",
+    skills: [
+      { name: "React.js", note: "Component architecture, hooks, state management" },
+      { name: "JavaScript", note: "ES6+, async patterns" },
+      { name: "HTML5", note: "Semantic, accessible markup" },
+      { name: "CSS3", note: "Layout systems, animation" },
+      { name: "Bootstrap", note: "Rapid responsive layouts" },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    description: "APIs and services that hold up under load.",
+    skills: [
+      { name: "Node.js", note: "Server-side JavaScript runtime" },
+      { name: "Express.js", note: "REST API framework" },
+      { name: "Python", note: "Application and automation logic" },
+      { name: "Django", note: "Batteries-included web framework" },
+      { name: "FastAPI", note: "Async Python APIs" },
+      { name: "REST APIs", note: "Resource-oriented API design" },
+      { name: "JWT", note: "Stateless authentication" },
+    ],
+  },
+  {
+    id: "database",
+    label: "Database",
+    description: "Modeling data so it stays fast to query.",
+    skills: [
+      { name: "MongoDB", note: "Document data modeling" },
+      { name: "MongoDB Atlas", note: "Managed cloud clusters" },
+      { name: "Mongoose", note: "Schema-based ODM" },
+      { name: "MySQL", note: "Relational schema design" },
+      { name: "SQLite", note: "Lightweight embedded storage" },
+    ],
+  },
+  {
+    id: "ai-ml",
+    label: "AI / ML",
+    description: "Where models meet production systems.",
+    skills: [
+      { name: "NLP", note: "Text understanding pipelines" },
+      { name: "Random Forest", note: "Classical ML classification" },
+      { name: "Naive Bayes", note: "Probabilistic classification" },
+      { name: "Stable Diffusion", note: "Diffusion-based image generation" },
+      { name: "LoRA", note: "Efficient model fine-tuning" },
+    ],
+  },
+  {
+    id: "devops",
+    label: "DevOps / Cloud",
+    description: "Shipping and keeping things running.",
+    skills: [
+      { name: "Vercel", note: "Frontend deployment" },
+      { name: "Render", note: "Backend deployment" },
+      { name: "AWS", note: "EC2 and S3" },
+      { name: "Git", note: "Version control" },
+      { name: "GitHub", note: "Collaboration and CI" },
+      { name: "ngrok", note: "Local tunneling" },
+      { name: "Linux", note: "Server environments" },
+    ],
+  },
+];

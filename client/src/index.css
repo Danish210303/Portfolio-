@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --card-bg: #FFFFFF;
+    --card-border: rgba(17, 17, 19, 0.08);
+    --card-shadow: 0 12px 36px -12px rgba(17, 17, 19, 0.08);
+    --accent-glow: radial-gradient(circle at 50% 50%, rgba(91, 91, 239, 0.12) 0%, rgba(124, 124, 245, 0.04) 50%, transparent 75%);
+    --badge-bg: rgba(255, 255, 255, 0.92);
+    --badge-border: rgba(17, 17, 19, 0.10);
+    --badge-text: #111113;
+    --badge-tech-text: #5B5BEF;
+  }
+  html.dark {
+    color-scheme: dark;
+    --card-bg: #0B0D14;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.6);
+    --accent-glow: radial-gradient(circle at 50% 50%, rgba(124, 124, 245, 0.18) 0%, rgba(91, 91, 239, 0.05) 50%, transparent 75%);
+    --badge-bg: rgba(20, 22, 32, 0.90);
+    --badge-border: rgba(255, 255, 255, 0.12);
+    --badge-text: #F5F5F5;
+    --badge-tech-text: #9393F8;
+  }
+
+  /* Safeguard profile image against any theme filter or blend mode alterations */
+  .profile-image,
+  html.dark .profile-image,
+  .dark .profile-image {
+    filter: none !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    background-blend-mode: normal !important;
+    -webkit-filter: none !important;
+  }
+
+  * {
+    @apply border-line dark:border-line-dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base dark:bg-base-dark text-ink dark:text-ink-dark font-body antialiased text-[17px] md:text-[19px] leading-[1.7];
+    transition: background-color 0.4s ease, color 0.4s ease;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-ink dark:text-ink-dark;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    @apply font-bold;
+  }
+
+  h2 {
+    font-size: clamp(2.125rem, 4vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    @apply font-semibold sm:font-bold;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    @apply font-semibold;
+  }
+
+  p {
+    @apply font-body;
+  }
+
+  ::selection {
+    background: #5B5BEF;
+    color: #fff;
+  }
+
+  /* visible focus states everywhere, no exceptions */
+  :focus-visible {
+    outline: 2px solid #5B5BEF;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 120, 128, 0.35);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-6 sm:px-8;
+  }
+
+  .eyebrow-label {
+    @apply font-body text-[12.5px] font-semibold uppercase tracking-[3px] text-accent;
+  }
+
+  .paragraph-lead {
+    @apply font-body text-[17px] md:text-[19px] leading-[1.7] text-muted dark:text-muted-dark max-w-prose;
+  }
+
+  .dot-field {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Respect reduced motion globally as a hard fallback for any inline animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor cursor-hiding, desktop-fine-pointer only, applied via JS class on <html> */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
