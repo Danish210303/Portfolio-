@@ -122,27 +122,21 @@ export default function Contact() {
             noValidate
             className="mx-auto mt-14 max-w-xl rounded-xl3 border border-line/70 dark:border-white/10 bg-surface/30 dark:bg-surface-dark/30 p-6 sm:p-8 backdrop-blur-md"
           >
-            {/* Header Storage Badges */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-line/60 dark:border-white/10 pb-4 text-[12px] font-medium text-muted dark:text-muted-dark">
-              <div className="flex items-center gap-1.5 text-accent dark:text-accent-dark">
-                <Database className="h-3.5 w-3.5" />
-                <span>MongoDB Local Storage Enabled</span>
+            {/* Draft Status Indicator */}
+            {hasDraft && (
+              <div className="mb-6 flex items-center justify-between gap-2 border-b border-line/60 dark:border-white/10 pb-4 text-[12px] font-medium text-muted dark:text-muted-dark">
+                <span className="inline-flex items-center gap-1 text-signal">
+                  <Save className="h-3 w-3" /> Draft saved in LocalStorage
+                </span>
+                <button
+                  type="button"
+                  onClick={handleClearDraft}
+                  className="inline-flex items-center gap-1 underline transition-colors hover:text-ink dark:hover:text-ink-dark"
+                >
+                  <RotateCcw className="h-3 w-3" /> Clear
+                </button>
               </div>
-              {hasDraft && (
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-signal">
-                    <Save className="h-3 w-3" /> Draft saved in LocalStorage
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleClearDraft}
-                    className="inline-flex items-center gap-1 underline transition-colors hover:text-ink dark:hover:text-ink-dark"
-                  >
-                    <RotateCcw className="h-3 w-3" /> Clear
-                  </button>
-                </div>
-              )}
-            </div>
+            )}
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Name" error={errors.name}>
