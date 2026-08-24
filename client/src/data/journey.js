@@ -1,6 +1,6 @@
 export const journey = [
-  { year: "2021", title: "B.Sc Computer Science", detail: "Sri Ramakrishna Mission Vidyalaya, Coimbatore" },
-  { year: "2024", title: "MCA begins", detail: "Bharathiar University, Coimbatore" },
+  { year: "2021 – 2024", title: "B.Sc Computer Science", detail: "Sri Ramakrishna Mission Vidyalaya, Coimbatore" },
+  { year: "2024 – 2026", title: "MCA completed", detail: "Bharathiar University, Coimbatore" },
   { year: "2025", title: "Full Stack Development Training", detail: "Python & Django · Techvolt Software Pvt. Ltd." },
   { year: "2025", title: "Full Stack Development Internship", detail: "Python & Django · Techvolt Software Pvt. Ltd." },
   { year: "2026", title: "Full Stack Developer", detail: "Forge India Connect Pvt. Ltd." },
@@ -12,7 +12,7 @@ export const education = [
     degree: "MCA",
     institution: "Bharathiar University, Coimbatore",
     period: "2024 – 2026",
-    score: "",
+    score: "Completed",
   },
   {
     id: "bsc",
