@@ -1,124 +1,180 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, RefreshCw } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Github, ExternalLink, Code2, Cpu } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading.jsx";
 import api from "../api/client.js";
+import fallbackProjects from "../data/projects.js";
 
 function ProjectCard({ project, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      layout
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: (index % 2) * 0.08, ease: "easeOut" }}
-      className="group"
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: "easeOut" }}
+      className="group flex flex-col justify-between overflow-hidden rounded-[22px] border border-line/80 dark:border-line-dark/80 bg-surface/40 dark:bg-surface-dark/40 p-6 sm:p-7 backdrop-blur-sm transition-all duration-300 hover:border-accent/40 hover:shadow-soft dark:hover:shadow-soft-dark"
     >
-      <Link
-        to={`/projects/${project.slug}`}
-        className="block overflow-hidden rounded-xl2 border border-line dark:border-line-dark bg-surface/40 dark:bg-surface-dark/40 transition-colors hover:border-accent/30"
-      >
-        <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br from-accent/10 to-transparent">
-          <span className="font-display text-5xl font-semibold text-ink/10 dark:text-ink-dark/10 transition-transform duration-500 group-hover:scale-[1.06]">
-            {project.title
-              .split(" ")
-              .map((w) => w[0])
-              .slice(0, 2)
-              .join("")}
-          </span>
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:from-ink-dark/10" />
-          <ArrowUpRight className="absolute right-4 top-4 h-5 w-5 -translate-y-1 translate-x-1 text-ink dark:text-ink-dark opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:translate-x-0 group-hover:opacity-100" />
-        </div>
-
-        <div className="p-5 sm:p-6">
-          {project.featured && (
-            <span className="mb-2 inline-block font-body text-[12px] font-semibold uppercase tracking-[3px] text-accent">
-              Featured
+      <div>
+        {/* Top Header Badge Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            {project.category === "ai-ml" ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                <Cpu className="h-3 w-3" /> AI / ML
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent dark:text-accent-dark">
+                <Code2 className="h-3 w-3" /> Full-Stack
+              </span>
+            )}
+            {project.featured && (
+              <span className="rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                Featured
+              </span>
+            )}
+          </div>
+          {project.deployment && (
+            <span className="font-mono text-[11px] text-muted/80 dark:text-muted-dark/80">
+              {project.deployment.split(" (")[0]}
             </span>
           )}
-          <h3 className="font-display text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-snug">{project.title}</h3>
-          <p className="mt-2 line-clamp-2 font-body text-[15px] sm:text-[16px] leading-[1.65] text-muted dark:text-muted-dark max-w-prose">
-            {project.tagline || project.description}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.technologies.slice(0, 4).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-line dark:border-line-dark px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark transition-colors group-hover:border-accent/30"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
         </div>
-      </Link>
+
+        {/* Project Title */}
+        <h3 className="font-display text-[clamp(1.25rem,1.8vw,1.5rem)] font-bold leading-tight text-ink dark:text-ink-dark transition-colors group-hover:text-accent dark:group-hover:text-accent-dark">
+          <Link to={`/projects/${project.slug}`} className="hover:underline">
+            {project.title}
+          </Link>
+        </h3>
+
+        {/* Tagline / Achievement-Focused Summary */}
+        <p className="mt-2.5 font-body text-[15px] sm:text-[16px] leading-[1.65] text-muted dark:text-muted-dark line-clamp-3">
+          {project.tagline || project.description}
+        </p>
+
+        {/* Technology Badges */}
+        <div className="mt-5 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 6).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-line/70 dark:border-line-dark/70 bg-base/50 dark:bg-base-dark/50 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark transition-colors group-hover:border-accent/30"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.technologies.length > 6 && (
+            <span className="rounded-full border border-line/50 dark:border-line-dark/50 px-2 py-0.5 font-mono text-[11px] text-muted/70 dark:text-muted-dark/70">
+              +{project.technologies.length - 6} more
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Card Footer Actions */}
+      <div className="mt-7 flex items-center justify-between border-t border-line/50 dark:border-line-dark/50 pt-4">
+        <Link
+          to={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-1.5 font-body text-[14px] font-semibold text-ink dark:text-ink-dark transition-colors hover:text-accent dark:hover:text-accent-dark"
+        >
+          View Case Study <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+
+        <div className="flex items-center gap-2">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${project.title} on GitHub`}
+              className="rounded-full border border-line/70 dark:border-line-dark/70 p-2 text-muted hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark hover:border-accent/40 transition-colors"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${project.title} live demo`}
+              className="rounded-full border border-line/70 dark:border-line-dark/70 p-2 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark hover:border-accent/40 transition-colors"
+            >
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
     </motion.div>
   );
 }
 
 export default function Projects() {
-  const [projects, setProjects] = useState(null);
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const [projectsList, setProjectsList] = useState(fallbackProjects);
+  const [filter, setFilter] = useState("all"); // 'all' | 'ai-ml' | 'full-stack'
 
   useEffect(() => {
     let cancelled = false;
-    setError(false);
     api
       .get("/projects")
       .then((res) => {
-        if (!cancelled) setProjects(res.data.data);
+        if (!cancelled && res.data?.data && res.data.data.length > 0) {
+          setProjectsList(res.data.data);
+        }
       })
       .catch(() => {
-        if (!cancelled) setError(true);
+        // Fallback data is pre-loaded in state
       });
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, []);
+
+  const filteredProjects = projectsList.filter((p) => {
+    if (filter === "all") return true;
+    return p.category === filter;
+  });
 
   return (
-    <section id="projects" className="py-24 sm:py-32">
+    <section id="projects" className="py-24 sm:py-32 relative">
       <div className="container-page">
         <SectionHeading
           eyebrow="Selected Work"
-          title="Systems I've built, shipped and experimented with."
-          description="Full-stack products, an AI voice CRM, and a custom-trained image model — served from the portfolio's own API."
+          title="Systems I've built, shipped, and fine-tuned."
+          description="Full-stack MERN platforms, enterprise AI voice CRMs, custom Stable Diffusion LoRA pipelines, and ML systems."
         />
 
-        {error && (
-          <div className="mt-14 flex flex-col items-center gap-3 rounded-xl2 border border-line dark:border-line-dark bg-surface/40 dark:bg-surface-dark/40 py-16 text-center">
-            <p className="text-[14.5px] text-muted dark:text-muted-dark">
-              Couldn't load projects. Make sure the API server is running and seeded.
-            </p>
+        {/* Filter Category Tabs */}
+        <div className="mt-10 flex flex-wrap items-center gap-2">
+          {[
+            { id: "all", label: `All Projects (${projectsList.length})` },
+            { id: "ai-ml", label: "AI / ML & Voice" },
+            { id: "full-stack", label: "Full-Stack Web" },
+          ].map((tab) => (
             <button
+              key={tab.id}
               type="button"
-              onClick={() => setAttempt((a) => a + 1)}
-              className="inline-flex items-center gap-2 rounded-full border border-line dark:border-line-dark px-4 py-2 text-[13px] font-medium hover:border-accent/40"
+              onClick={() => setFilter(tab.id)}
+              className={`rounded-full border px-4 py-1.5 font-body text-[13.5px] font-semibold tracking-tight transition-all duration-200 ${
+                filter === tab.id
+                  ? "border-accent/40 bg-accent/10 text-accent dark:text-accent-dark shadow-sm"
+                  : "border-line/70 dark:border-line-dark/70 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark hover:border-line"
+              }`}
             >
-              <RefreshCw className="h-3.5 w-3.5" /> Retry
+              {tab.label}
             </button>
-          </div>
-        )}
+          ))}
+        </div>
 
-        {!error && !projects && (
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div
-                key={i}
-                className="aspect-[16/10] animate-pulse-soft rounded-xl2 border border-line dark:border-line-dark bg-surface/40 dark:bg-surface-dark/40"
-              />
-            ))}
-          </div>
-        )}
-
-        {!error && projects && (
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {projects.map((project, i) => (
+        {/* Projects Grid */}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, i) => (
               <ProjectCard key={project._id || project.slug} project={project} index={i} />
             ))}
-          </div>
-        )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

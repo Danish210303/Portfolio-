@@ -6,26 +6,26 @@ export const experience = [
     location: "Krishnagiri, Tamil Nadu",
     period: "2026 — Present",
     summary:
-      "Building an AI Voice Calling CRM SaaS that runs automated recruitment and credit-card sales/enquiry calls in Tamil, English, and Tanglish.",
+      "Developing an AI Voice Calling CRM SaaS platform supporting AI-driven recruitment screening and credit card sales calls with Tamil, English, and Tanglish voice conversation support.",
     responsibilities: [
       {
-        text: "Built the React/Vite/TypeScript/Tailwind frontend and the FastAPI backend for the CRM's campaigns, leads, and call-log workflows.",
-        tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "FastAPI"],
+        text: "Built AI voice calling CRM using Retell AI, Bland AI, Vapi, and integrated telephony providers Twilio, Exotel, and Knowlarity for automated recruitment calls and credit card sales/enquiry conversations in Tamil, English, and Tanglish.",
+        tags: ["Retell AI", "Bland AI", "Vapi", "Twilio", "Exotel", "Knowlarity"],
       },
       {
-        text: "Modeled data and background jobs on MongoDB, Redis, and Celery to support high call volumes.",
-        tags: ["MongoDB", "Redis", "Celery"],
+        text: "Developed Node.js + Express and FastAPI backend microservices with MongoDB (Motor), Redis, and Celery, integrating OpenAI Realtime, Whisper, and TTS APIs for real-time low-latency voice conversations.",
+        tags: ["Node.js", "Express.js", "FastAPI", "MongoDB", "Redis", "Celery", "OpenAI Realtime", "Whisper", "TTS"],
       },
       {
-        text: "Integrated OpenAI's realtime and speech APIs with Twilio, Exotel, and Knowlarity for the voice-calling layer.",
-        tags: ["OpenAI APIs", "Twilio", "Exotel", "Knowlarity"],
+        text: "Built React + Vite + TypeScript + Tailwind CSS (ShadCN UI) dashboards for campaign management, lead tracking, live-call monitoring, and interactive reporting.",
+        tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "ShadCN UI"],
       },
       {
-        text: "Implemented role-based access control for Admin, Recruiter, Sales Agent, and Supervisor roles, and automated lead routing with n8n.",
-        tags: ["RBAC", "n8n"],
+        text: "Implemented role-based access control for Admin, Recruiter, Sales Agent, and Supervisor roles, and workflow automation for lead routing using n8n.",
+        tags: ["RBAC (Admin/Recruiter/Sales/Supervisor)", "n8n Automation"],
       },
       {
-        text: "Deployed the frontend to Vercel and the backend across Render and AWS EC2, with assets on AWS S3 and Cloudinary.",
+        text: "Deployed and maintained applications across Vercel (frontend) and Render/AWS EC2 (backend), utilizing AWS S3 and Cloudinary for file and media storage.",
         tags: ["Vercel", "Render", "AWS EC2", "AWS S3", "Cloudinary"],
       },
     ],
@@ -69,3 +69,4 @@ export const experience = [
     ],
   },
 ];
+

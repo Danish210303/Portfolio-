@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { aiPillars } from "../data/aiSystems.js";
-import AIVoiceAgents from "../components/AIVoiceAgents.jsx";
 
 export default function AISystems() {
   return (
-    <section id="ai" className="py-24 sm:py-32 relative">
+    <section id="ai" className="py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
           eyebrow="AI Engineering"
@@ -14,11 +13,7 @@ export default function AISystems() {
           align="center"
         />
 
-        {/* AI Voice Agent Fleet Showcase */}
-        <AIVoiceAgents />
-
-        {/* AI Systems Architecture Tree */}
-        <div className="relative mx-auto mt-20 max-w-4xl pt-10 border-t border-line/40 dark:border-line-dark/40">
+        <div className="relative mx-auto mt-16 max-w-4xl">
           {/* root node */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
@@ -27,7 +22,7 @@ export default function AISystems() {
             transition={{ duration: 0.5 }}
             className="mx-auto w-fit rounded-full border border-accent/30 bg-accent/10 px-5 py-2 font-body text-[12.5px] font-semibold uppercase tracking-[3px] text-accent"
           >
-            AI Applications Architecture
+            AI Applications
           </motion.div>
 
           {/* connecting trunk */}
