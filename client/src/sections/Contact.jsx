@@ -1,18 +1,51 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Github, Linkedin, Mail, Send, XCircle } from "lucide-react";
+import { CheckCircle2, Github, Linkedin, Mail, Send, XCircle, Database, RotateCcw, Save } from "lucide-react";
 import SectionHeading from "../components/SectionHeading.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
 import { site } from "../data/site.js";
 import api from "../api/client.js";
 
 const initialForm = { name: "", email: "", subject: "", message: "" };
+const DRAFT_KEY = "danish_portfolio_contact_draft";
 
 export default function Contact() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(() => {
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      return saved ? JSON.parse(saved) : initialForm;
+    } catch {
+      return initialForm;
+    }
+  });
+
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [statusMessage, setStatusMessage] = useState("");
+  const [hasDraft, setHasDraft] = useState(false);
+
+  // Auto-save form draft to localStorage
+  useEffect(() => {
+    const isFilled = Boolean(form.name.trim() || form.email.trim() || form.subject.trim() || form.message.trim());
+    setHasDraft(isFilled);
+    try {
+      if (isFilled) {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    } catch (err) {
+      console.error("Failed to save draft to localStorage", err);
+    }
+  }, [form]);
+
+  function handleClearDraft() {
+    setForm(initialForm);
+    setErrors({});
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  }
 
   function validate() {
     const next = {};
@@ -33,9 +66,12 @@ export default function Contact() {
     try {
       const res = await api.post("/contact", form);
       setStatus("success");
-      setStatusMessage(res.data.message || "Message sent.");
+      setStatusMessage(res.data.message || "Message sent and stored in MongoDB!");
       setForm(initialForm);
-      setTimeout(() => setStatus("idle"), 5000);
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {}
+      setTimeout(() => setStatus("idle"), 6000);
     } catch (err) {
       setStatus("error");
       setStatusMessage(err.response?.data?.message || "Something went wrong. Please try again.");
@@ -73,6 +109,28 @@ export default function Contact() {
           noValidate
           className="mx-auto mt-14 max-w-xl rounded-xl3 border border-line dark:border-line-dark bg-surface/30 dark:bg-surface-dark/30 p-6 sm:p-8"
         >
+          {/* Header Storage Badges */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-line/60 dark:border-line-dark/60 pb-4 text-[12px] font-medium text-muted dark:text-muted-dark">
+            <div className="flex items-center gap-1.5 text-accent dark:text-accent-dark">
+              <Database className="h-3.5 w-3.5" />
+              <span>MongoDB Local Storage Enabled</span>
+            </div>
+            {hasDraft && (
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-signal">
+                  <Save className="h-3 w-3" /> Draft saved in LocalStorage
+                </span>
+                <button
+                  type="button"
+                  onClick={handleClearDraft}
+                  className="inline-flex items-center gap-1 underline transition-colors hover:text-ink dark:hover:text-ink-dark"
+                >
+                  <RotateCcw className="h-3 w-3" /> Clear
+                </button>
+              </div>
+            )}
+          </div>
+
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Name" error={errors.name}>
               <input
