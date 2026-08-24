@@ -3,13 +3,19 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MapPin } from "lucide-react";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { experience } from "../data/experience.js";
+import {
+  staggerContainer,
+  staggerItem,
+  defaultViewport,
+  EXPO_OUT,
+} from "../lib/motion.js";
 
 function ExperienceCard({ entry, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="relative pl-10">
-      <span className="absolute left-0 top-1.5 grid h-6 w-6 place-items-center rounded-full border border-line dark:border-line-dark bg-base dark:bg-base-dark">
+    <motion.div variants={staggerItem} className="relative pl-10">
+      <span className="absolute left-0 top-1.5 grid h-6 w-6 place-items-center rounded-full border border-line/70 dark:border-white/10 bg-base dark:bg-base-dark shadow-sm">
         <span className="h-2 w-2 rounded-full bg-accent" />
       </span>
 
@@ -17,7 +23,7 @@ function ExperienceCard({ entry, defaultOpen = false }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full rounded-xl2 border border-line dark:border-line-dark bg-surface/40 dark:bg-surface-dark/40 p-5 text-left transition-colors hover:border-accent/30 sm:p-6"
+        className="w-full rounded-xl2 border border-line/70 dark:border-white/10 bg-surface/40 dark:bg-surface-dark/40 p-5 text-left backdrop-blur-sm transition-all duration-300 hover:border-accent/40 sm:p-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -29,7 +35,7 @@ function ExperienceCard({ entry, defaultOpen = false }) {
               <MapPin className="h-3.5 w-3.5" /> {entry.location}
             </p>
           </div>
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3, ease: EXPO_OUT }}>
             <ChevronDown className="mt-1 h-5 w-5 shrink-0 text-muted dark:text-muted-dark" />
           </motion.span>
         </div>
@@ -42,10 +48,10 @@ function ExperienceCard({ entry, defaultOpen = false }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
+              transition={{ duration: 0.4, ease: EXPO_OUT }}
               className="overflow-hidden"
             >
-              <ul className="mt-5 space-y-4 border-t border-line dark:border-line-dark pt-5">
+              <ul className="mt-5 space-y-4 border-t border-line/50 dark:border-white/10 pt-5">
                 {entry.responsibilities.map((r) => (
                   <li key={r.text}>
                     <p className="font-body text-[16px] leading-[1.7] text-ink/90 dark:text-ink-dark/90">{r.text}</p>
@@ -53,7 +59,7 @@ function ExperienceCard({ entry, defaultOpen = false }) {
                       {r.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-line dark:border-line-dark px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark"
+                          className="rounded-full border border-line/70 dark:border-white/10 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark"
                         >
                           {tag}
                         </span>
@@ -66,13 +72,13 @@ function ExperienceCard({ entry, defaultOpen = false }) {
           )}
         </AnimatePresence>
       </button>
-    </div>
+    </motion.div>
   );
 }
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 sm:py-32">
+    <section id="experience" className="py-28 sm:py-36">
       <div className="container-page">
         <SectionHeading
           eyebrow="Experience"
@@ -80,12 +86,19 @@ export default function Experience() {
           description="Tap an entry to see the responsibilities and technologies behind it."
         />
 
-        <div className="relative mt-14 space-y-6 before:absolute before:bottom-0 before:left-3 before:top-2 before:w-px before:bg-line dark:before:bg-line-dark">
+        <motion.div
+          variants={staggerContainer(0.12, 0.1)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          className="relative mt-14 space-y-6 before:absolute before:bottom-0 before:left-3 before:top-2 before:w-px before:bg-line/70 dark:before:bg-white/10"
+        >
           {experience.map((entry, i) => (
             <ExperienceCard key={entry.id} entry={entry} defaultOpen={i === 0} />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 }
+

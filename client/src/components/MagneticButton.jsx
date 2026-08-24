@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { usePrefersReducedMotion } from "../hooks/useReducedMotion.js";
+import { SPRING_MICRO } from "../lib/motion.js";
 
 export default function MagneticButton({
   as: Component = "button",
@@ -13,8 +14,8 @@ export default function MagneticButton({
   const reduceMotion = usePrefersReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 16, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 200, damping: 16, mass: 0.4 });
+  const springX = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
+  const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
 
   function handleMouseMove(e) {
     if (reduceMotion || !ref.current) return;
@@ -30,11 +31,17 @@ export default function MagneticButton({
 
   const styles =
     variant === "solid"
-      ? "bg-ink text-base dark:bg-ink-dark dark:text-base-dark hover:opacity-90"
-      : "border border-line dark:border-line-dark text-ink dark:text-ink-dark hover:border-accent/40";
+      ? "bg-ink text-base dark:bg-ink-dark dark:text-base-dark hover:opacity-90 shadow-soft dark:shadow-soft-dark"
+      : "border border-line/70 dark:border-white/10 text-ink dark:text-ink-dark hover:border-accent/40 backdrop-blur-sm";
 
   return (
-    <motion.div style={{ x: springX, y: springY }} className="inline-block">
+    <motion.div
+      style={{ x: springX, y: springY }}
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+      transition={SPRING_MICRO}
+      className="inline-block"
+    >
       <Component
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -47,3 +54,4 @@ export default function MagneticButton({
     </motion.div>
   );
 }
+

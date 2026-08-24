@@ -5,6 +5,12 @@ import SectionHeading from "../components/SectionHeading.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
 import { site } from "../data/site.js";
 import api from "../api/client.js";
+import {
+  staggerContainer,
+  staggerItem,
+  defaultViewport,
+  EXPO_OUT,
+} from "../lib/motion.js";
 
 const initialForm = { name: "", email: "", subject: "", message: "" };
 const DRAFT_KEY = "danish_portfolio_contact_draft";
@@ -83,7 +89,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
+    <section id="contact" className="py-28 sm:py-36">
       <div className="container-page">
         <SectionHeading
           eyebrow="Contact"
@@ -92,44 +98,51 @@ export default function Contact() {
           align="center"
         />
 
-        <div className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-3">
-          <MagneticButton as="a" href={`mailto:${site.email}`} variant="solid">
-            <Mail className="h-4 w-4" /> Email Me
-          </MagneticButton>
-          <MagneticButton as="a" href={site.linkedin} target="_blank" rel="noreferrer" variant="outline">
-            <Linkedin className="h-4 w-4" /> LinkedIn
-          </MagneticButton>
-          <MagneticButton as="a" href={site.github} target="_blank" rel="noreferrer" variant="outline">
-            <Github className="h-4 w-4" /> GitHub
-          </MagneticButton>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="mx-auto mt-14 max-w-xl rounded-xl3 border border-line dark:border-line-dark bg-surface/30 dark:bg-surface-dark/30 p-6 sm:p-8"
+        <motion.div
+          variants={staggerContainer(0.09, 0.1)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
         >
-          {/* Header Storage Badges */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-line/60 dark:border-line-dark/60 pb-4 text-[12px] font-medium text-muted dark:text-muted-dark">
-            <div className="flex items-center gap-1.5 text-accent dark:text-accent-dark">
-              <Database className="h-3.5 w-3.5" />
-              <span>MongoDB Local Storage Enabled</span>
-            </div>
-            {hasDraft && (
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-signal">
-                  <Save className="h-3 w-3" /> Draft saved in LocalStorage
-                </span>
-                <button
-                  type="button"
-                  onClick={handleClearDraft}
-                  className="inline-flex items-center gap-1 underline transition-colors hover:text-ink dark:hover:text-ink-dark"
-                >
-                  <RotateCcw className="h-3 w-3" /> Clear
-                </button>
+          <motion.div variants={staggerItem} className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-3">
+            <MagneticButton as="a" href={`mailto:${site.email}`} variant="solid">
+              <Mail className="h-4 w-4" /> Email Me
+            </MagneticButton>
+            <MagneticButton as="a" href={site.linkedin} target="_blank" rel="noreferrer" variant="outline">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </MagneticButton>
+            <MagneticButton as="a" href={site.github} target="_blank" rel="noreferrer" variant="outline">
+              <Github className="h-4 w-4" /> GitHub
+            </MagneticButton>
+          </motion.div>
+
+          <motion.form
+            variants={staggerItem}
+            onSubmit={handleSubmit}
+            noValidate
+            className="mx-auto mt-14 max-w-xl rounded-xl3 border border-line/70 dark:border-white/10 bg-surface/30 dark:bg-surface-dark/30 p-6 sm:p-8 backdrop-blur-md"
+          >
+            {/* Header Storage Badges */}
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-line/60 dark:border-white/10 pb-4 text-[12px] font-medium text-muted dark:text-muted-dark">
+              <div className="flex items-center gap-1.5 text-accent dark:text-accent-dark">
+                <Database className="h-3.5 w-3.5" />
+                <span>MongoDB Local Storage Enabled</span>
               </div>
-            )}
-          </div>
+              {hasDraft && (
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-signal">
+                    <Save className="h-3 w-3" /> Draft saved in LocalStorage
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleClearDraft}
+                    className="inline-flex items-center gap-1 underline transition-colors hover:text-ink dark:hover:text-ink-dark"
+                  >
+                    <RotateCcw className="h-3 w-3" /> Clear
+                  </button>
+                </div>
+              )}
+            </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Name" error={errors.name}>
@@ -208,7 +221,8 @@ export default function Contact() {
               </motion.div>
             )}
           </AnimatePresence>
-        </form>
+          </motion.form>
+        </motion.div>
       </div>
     </section>
   );

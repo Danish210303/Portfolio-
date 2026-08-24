@@ -9,8 +9,8 @@ export default function CustomCursor() {
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 300, damping: 28 });
-  const ringY = useSpring(y, { stiffness: 300, damping: 28 });
+  const ringX = useSpring(x, { stiffness: 400, damping: 26 });
+  const ringY = useSpring(y, { stiffness: 400, damping: 26 });
 
   useEffect(() => {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
@@ -29,7 +29,11 @@ export default function CustomCursor() {
       y.set(e.clientY);
     }
     function over(e) {
-      setHovering(Boolean(e.target.closest("a, button, [role='button'], input, textarea")));
+      setHovering(
+        Boolean(
+          e.target.closest("a, button, [role='button'], input, textarea, .group")
+        )
+      );
     }
 
     window.addEventListener("pointermove", move);
@@ -49,16 +53,17 @@ export default function CustomCursor() {
         style={{ left: x, top: y, translateX: "-50%", translateY: "-50%" }}
       />
       <motion.div
-        className="absolute rounded-full border border-accent/50 transition-[width,height] duration-200"
+        className="absolute rounded-full border border-accent/60 backdrop-blur-[1px] transition-[width,height,border-color] duration-200"
         style={{
           left: ringX,
           top: ringY,
           translateX: "-50%",
           translateY: "-50%",
-          width: hovering ? 46 : 28,
-          height: hovering ? 46 : 28,
+          width: hovering ? 44 : 26,
+          height: hovering ? 44 : 26,
         }}
       />
     </div>
   );
 }
+

@@ -173,3 +173,43 @@ export function VercelLogo({ className = "h-6 w-6" }) {
     />
   );
 }
+
+export function TechMarquee() {
+  const logos = [
+    { name: "Python", component: PythonLogo },
+    { name: "React", component: ReactLogo },
+    { name: "FastAPI", component: FastAPILogo },
+    { name: "Django", component: DjangoLogo },
+    { name: "Node.js", component: NodeLogo },
+    { name: "MongoDB", component: MongoLogo },
+    { name: "Tailwind CSS", component: TailwindLogo },
+    { name: "Vite", component: ViteLogo },
+    { name: "OpenAI", component: OpenAILogo },
+    { name: "AWS", component: AWSLogo },
+    { name: "Vercel", component: VercelLogo },
+  ];
+
+  return (
+    <div className="relative w-full overflow-hidden py-4">
+      {/* Edge Gradient Fades */}
+      <div className="absolute left-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-base dark:from-base-dark to-transparent pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-l from-base dark:from-base-dark to-transparent pointer-events-none" />
+
+      <div className="animate-marquee flex items-center gap-10">
+        {[...logos, ...logos].map((logo, idx) => {
+          const LogoComp = logo.component;
+          return (
+            <div
+              key={`${logo.name}-${idx}`}
+              className="flex items-center gap-2.5 rounded-full border border-line/60 dark:border-white/10 bg-surface/50 dark:bg-surface-dark/50 px-4 py-2 text-xs font-semibold text-ink/80 dark:text-ink-dark/80 backdrop-blur-sm transition-transform hover:scale-105"
+            >
+              <LogoComp className="h-5 w-5" />
+              <span>{logo.name}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+

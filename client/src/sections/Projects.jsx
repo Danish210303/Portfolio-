@@ -5,20 +5,25 @@ import { Link } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading.jsx";
 import api from "../api/client.js";
 import fallbackProjects from "../data/projects.js";
+import {
+  staggerContainer,
+  staggerItem,
+  defaultViewport,
+  EXPO_OUT,
+} from "../lib/motion.js";
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: "easeOut" }}
-      className="group flex flex-col justify-between overflow-hidden rounded-[22px] border border-line/80 dark:border-line-dark/80 bg-surface/40 dark:bg-surface-dark/40 p-6 sm:p-7 backdrop-blur-sm transition-all duration-300 hover:border-accent/40 hover:shadow-soft dark:hover:shadow-soft-dark"
+      variants={staggerItem}
+      whileHover={{ y: -6, scale: 1.01 }}
+      transition={{ duration: 0.35, ease: EXPO_OUT }}
+      className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-line/70 dark:border-white/10 bg-surface/40 dark:bg-surface-dark/40 p-6 sm:p-8 backdrop-blur-md transition-shadow duration-300 hover:border-accent/40 dark:hover:border-accent/40 hover:shadow-soft dark:hover:shadow-soft-dark"
     >
       <div>
         {/* Top Header Badge Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div className="flex items-center gap-2">
             {project.category === "ai-ml" ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
@@ -59,13 +64,13 @@ function ProjectCard({ project, index }) {
           {project.technologies.slice(0, 6).map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-line/70 dark:border-line-dark/70 bg-base/50 dark:bg-base-dark/50 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark transition-colors group-hover:border-accent/30"
+              className="rounded-full border border-line/70 dark:border-white/10 bg-base/50 dark:bg-base-dark/50 px-2.5 py-0.5 font-mono text-[11.5px] font-medium text-muted dark:text-muted-dark transition-colors group-hover:border-accent/30"
             >
               {tech}
             </span>
           ))}
           {project.technologies.length > 6 && (
-            <span className="rounded-full border border-line/50 dark:border-line-dark/50 px-2 py-0.5 font-mono text-[11px] text-muted/70 dark:text-muted-dark/70">
+            <span className="rounded-full border border-line/50 dark:border-white/10 px-2 py-0.5 font-mono text-[11px] text-muted/70 dark:text-muted-dark/70">
               +{project.technologies.length - 6} more
             </span>
           )}
@@ -73,7 +78,7 @@ function ProjectCard({ project, index }) {
       </div>
 
       {/* Card Footer Actions */}
-      <div className="mt-7 flex items-center justify-between border-t border-line/50 dark:border-line-dark/50 pt-4">
+      <div className="mt-7 flex items-center justify-between border-t border-line/50 dark:border-white/10 pt-4">
         <Link
           to={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 font-body text-[14px] font-semibold text-ink dark:text-ink-dark transition-colors hover:text-accent dark:hover:text-accent-dark"
@@ -88,7 +93,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`View ${project.title} on GitHub`}
-              className="rounded-full border border-line/70 dark:border-line-dark/70 p-2 text-muted hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark hover:border-accent/40 transition-colors"
+              className="rounded-full border border-line/70 dark:border-white/10 p-2 text-muted hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark hover:border-accent/40 transition-colors"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -99,7 +104,7 @@ function ProjectCard({ project, index }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`View ${project.title} live demo`}
-              className="rounded-full border border-line/70 dark:border-line-dark/70 p-2 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark hover:border-accent/40 transition-colors"
+              className="rounded-full border border-line/70 dark:border-white/10 p-2 text-muted hover:text-accent dark:text-muted-dark dark:hover:text-accent-dark hover:border-accent/40 transition-colors"
             >
               <ExternalLink className="h-4 w-4" />
             </a>
@@ -112,7 +117,7 @@ function ProjectCard({ project, index }) {
 
 export default function Projects() {
   const [projectsList, setProjectsList] = useState(fallbackProjects);
-  const [filter, setFilter] = useState("all"); // 'all' | 'ai-ml' | 'full-stack'
+  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     let cancelled = false;
@@ -123,9 +128,7 @@ export default function Projects() {
           setProjectsList(res.data.data);
         }
       })
-      .catch(() => {
-        // Fallback data is pre-loaded in state
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -137,7 +140,7 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="py-24 sm:py-32 relative">
+    <section id="projects" className="py-28 sm:py-36 relative">
       <div className="container-page">
         <SectionHeading
           eyebrow="Selected Work"
@@ -159,7 +162,7 @@ export default function Projects() {
               className={`rounded-full border px-4 py-1.5 font-body text-[13.5px] font-semibold tracking-tight transition-all duration-200 ${
                 filter === tab.id
                   ? "border-accent/40 bg-accent/10 text-accent dark:text-accent-dark shadow-sm"
-                  : "border-line/70 dark:border-line-dark/70 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark hover:border-line"
+                  : "border-line/70 dark:border-white/10 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark hover:border-line"
               }`}
             >
               {tab.label}
@@ -167,15 +170,22 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        {/* Projects Grid with Stagger Children Reveal */}
+        <motion.div
+          variants={staggerContainer(0.09, 0.1)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2"
+        >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
-              <ProjectCard key={project._id || project.slug} project={project} index={i} />
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project._id || project.slug} project={project} />
             ))}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 }
+

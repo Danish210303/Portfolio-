@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+import { pageTransition } from "../lib/motion.js";
 import Hero from "../sections/Hero.jsx";
 import About from "../sections/About.jsx";
 import Experience from "../sections/Experience.jsx";
@@ -15,7 +17,6 @@ export default function Home() {
   useEffect(() => {
     if (!hash) return;
     const id = hash.replace("#", "");
-    // wait a tick for the page to mount before scrolling
     const timer = setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }, 80);
@@ -23,7 +24,12 @@ export default function Home() {
   }, [hash]);
 
   return (
-    <>
+    <motion.main
+      variants={pageTransition}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
       <Hero />
       <About />
       <Experience />
@@ -32,6 +38,7 @@ export default function Home() {
       <AISystems />
       <Journey />
       <Contact />
-    </>
+    </motion.main>
   );
 }
+

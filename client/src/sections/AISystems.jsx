@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { aiPillars } from "../data/aiSystems.js";
+import { defaultViewport, EXPO_OUT } from "../lib/motion.js";
 
 export default function AISystems() {
   return (
-    <section id="ai" className="py-24 sm:py-32">
+    <section id="ai" className="py-28 sm:py-36">
       <div className="container-page">
         <SectionHeading
           eyebrow="AI Engineering"
@@ -14,25 +15,25 @@ export default function AISystems() {
         />
 
         <div className="relative mx-auto mt-16 max-w-4xl">
-          {/* root node */}
+          {/* Root Node */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto w-fit rounded-full border border-accent/30 bg-accent/10 px-5 py-2 font-body text-[12.5px] font-semibold uppercase tracking-[3px] text-accent"
+            viewport={defaultViewport}
+            transition={{ duration: 0.55, ease: EXPO_OUT }}
+            className="mx-auto w-fit rounded-full border border-accent/40 bg-accent/10 px-5 py-2 font-body text-[12.5px] font-semibold uppercase tracking-[3px] text-accent backdrop-blur-md"
           >
             AI Applications
           </motion.div>
 
-          {/* connecting trunk */}
+          {/* Connecting Trunk */}
           <motion.div
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.3 }}
+            viewport={defaultViewport}
+            transition={{ duration: 0.45, delay: 0.25, ease: EXPO_OUT }}
             style={{ originY: 0 }}
-            className="mx-auto h-8 w-px bg-line dark:bg-line-dark"
+            className="mx-auto h-8 w-px bg-line/70 dark:bg-white/10"
           />
 
           <div className="grid gap-6 sm:grid-cols-3">
@@ -41,17 +42,18 @@ export default function AISystems() {
                 <motion.div
                   initial={{ scaleY: 0 }}
                   whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
+                  viewport={defaultViewport}
+                  transition={{ duration: 0.4, delay: 0.35 + i * 0.08, ease: EXPO_OUT }}
                   style={{ originY: 0 }}
-                  className="mx-auto h-6 w-px bg-line dark:bg-line-dark"
+                  className="mx-auto h-6 w-px bg-line/70 dark:bg-white/10"
                 />
                 <motion.div
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
-                  className="rounded-xl2 border border-line dark:border-line-dark bg-surface/40 dark:bg-surface-dark/40 p-5 text-center transition-colors hover:border-accent/30"
+                  viewport={defaultViewport}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.55, delay: 0.45 + i * 0.08, ease: EXPO_OUT }}
+                  className="rounded-xl2 border border-line/70 dark:border-white/10 bg-surface/40 dark:bg-surface-dark/40 p-6 text-center backdrop-blur-sm transition-all duration-300 hover:border-accent/40"
                 >
                   <h3 className="font-display text-[clamp(1.15rem,1.5vw,1.35rem)] font-semibold leading-snug">{pillar.label}</h3>
                   <p className="mt-2 font-body text-[15px] leading-[1.65] text-muted dark:text-muted-dark">
@@ -61,7 +63,7 @@ export default function AISystems() {
                     {pillar.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-line dark:border-line-dark px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted dark:text-muted-dark"
+                        className="rounded-full border border-line/70 dark:border-white/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted dark:text-muted-dark"
                       >
                         {tech}
                       </span>
@@ -76,3 +78,4 @@ export default function AISystems() {
     </section>
   );
 }
+
